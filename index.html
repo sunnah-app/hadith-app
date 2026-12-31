@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة الأحاديث الصحيحة — أبواب الخير والسنن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f5efe1;
+      --bg-card: #fcf9f2;
+      --border-gold: #c5a059;
+      --border-soft: #dfd3ba;
+      --text-primary: #2c241b;
+      --text-secondary: #5c4b37;
+      --accent-green: #1e4d3b;
+      --accent-green-hover: #153a2c;
+      --accent-gold-dark: #9e7832;
+      --shadow-card: 0 4px 14px rgba(44, 36, 27, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      line-height: 1.8;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e4d3b 0%, #143629 100%);
+      color: #f9f3e6;
+      text-align: center;
+      padding: 36px 20px 28px;
+      border-bottom: 4px solid var(--border-gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      color: #e6d5b8;
+      font-size: 1rem;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .stats-badge {
+      display: inline-flex;
+      gap: 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: #f7e6c4;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 12px;
+      background: var(--bg-card);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
+    }
+
+    .fav-toggle-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--accent-green);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .fav-toggle-btn.active {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .chapters-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-gold) transparent;
+    }
+
+    .chapters-bar::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .chapters-bar::-webkit-scrollbar-thumb {
+      background: var(--border-gold);
+      border-radius: 10px;
+    }
+
+    .chapter-pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chapter-pill:hover {
+      border-color: var(--border-gold);
+      color: var(--accent-green);
+    }
+
+    .chapter-pill.active {
+      background: var(--accent-green);
+      color: #fcf9f2;
+      border-color: var(--accent-green);
+    }
+
+    .chapter-pill .count {
+      opacity: 0.78;
+      font-size: 0.8rem;
+      margin-right: 4px;
+    }
+
+    .hadith-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-right: 5px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease;
+    }
+
+    .hadith-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .chapter-tag {
+      background: #efe5d0;
+      color: var(--accent-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .source-tag {
+      color: var(--accent-gold-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hadith-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      line-height: 2.05;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .action-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #f5efe1;
+      color: var(--text-secondary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-btn:hover {
+      background: #eadfc8;
+      color: var(--text-primary);
+    }
+
+    .action-btn.fav-active {
+      background: #fff3cd;
+      border-color: #d4a017;
+      color: #8a6200;
+    }
+
+    .action-btn.wa-btn {
+      background: #e8f5ee;
+      border-color: #25d366;
+      color: #126b37;
+    }
+
+    .action-btn.wa-btn:hover {
+      background: #d4efdf;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-green);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-top: 40px;
+      padding: 16px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.75rem; }
+      .hadith-text { font-size: 1.25rem; }
+      .hadith-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>موسوعة الأحاديث الصحيحة</h1>
+    <p>مختارات موثّقة من الصحيح والحسن، مرتبة في أبواب جامعة للخير والسنن اليومية وأدعية الهم والاستغفار</p>
+    <div class="stats-badge">
+      <span id="chapters-count">18 باباً</span>
+      <span>•</span>
+      <span id="hadiths-count">...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث في نص الحديث، الصحابي، أو المصدر..." />
+      </div>
+      <button class="fav-toggle-btn" id="favToggleBtn">★ المفضلة (<span id="favCount">0</span>)</button>
+    </div>
+
+    <div class="chapters-bar" id="chaptersBar"></div>
+
+    <div id="hadithList"></div>
+  </main>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <footer>
+    نسأل الله أن ينفع بها كل من قرأها أو نشرها — جميع الأحاديث منقولة بنصوصها الكاملة من مصادرها المعتمدة.
+  </footer>
+
+  <script>
+    const chaptersData = [
+      { id: 1, title: "بيوت في الجنة" },
+      { id: 2, title: "النية وإخلاص العمل" },
+      { id: 3, title: "حفظ اللسان" },
+      { id: 4, title: "صلة الرحم" },
+      { id: 5, title: "قضاء حوائج الناس" },
+      { id: 6, title: "السنن اليومية والمهجورة" },
+      { id: 7, title: "آداب الدعاء وأوقاته" },
+      { id: 8, title: "فضائل يوم الجمعة" },
+      { id: 9, title: "بر الوالدين" },
+      { id: 10, title: "حسن الخلق" },
+      { id: 11, title: "إماطة الأذى" },
+      { id: 12, title: "الصدقة والرفق" },
+      { id: 13, title: "فضائل القرآن" },
+      { id: 14, title: "عيادة المريض وإفشاء السلام" },
+      { id: 15, title: "فضل الصلاة وأذكار بعد السلام" },
+      { id: 16, title: "أدعية الهم والحزن والكرب" },
+      { id: 17, title: "أعظم صيغ الاستغفار وفضله" },
+      { id: 18, title: "فضل ذكر «سبحان الله وبحمده»" }
+    ];
+
+    const hadithsData = [
+      // 1. بيوت في الجنة
+      {
+        id: 1, ch: 1,
+        text: "عن أم حبيبة رضي الله عنها زوج النبي ﷺ أنها سمعت رسول الله ﷺ يقول: «ما مِن عَبْدٍ مُسْلِمٍ يُصَلِّي لِلَّهِ كُلَّ يَوْمٍ ثِنْتَيْ عَشْرَةَ رَكْعَةً تَطَوُّعًا، غَيْرَ فَرِيضَةٍ، إِلَّا بَنَى اللَّهُ لَهُ بَيْتًا فِي الجَنَّةِ، أَوْ إِلَّا بُنِيَ لَهُ بَيْتٌ فِي الجَنَّةِ».",
+        source: "رواه مسلم"
+      },
+      {
+        id: 2, ch: 1,
+        text: "عن معاذ بن أنس الجهني رضي الله عنه عن النبي ﷺ قال: «مَن قَرَأَ: {قُلْ هُوَ اللَّهُ أَحَدٌ} حَتَّى يَخْتِمَهَا عَشْرَ مَرَّاتٍ، بَنَى اللَّهُ لَهُ قَصْرًا فِي الجَنَّةِ».",
+        source: "رواه أحمد وصححه الألباني"
+      },
+      {
+        id: 3, ch: 1,
+        text: "عن أبي موسى الأشعري رضي الله عنه أن رسول الله ﷺ قال: «إِذَا مَاتَ وَلَدُ العَبْدِ قَالَ اللَّهُ لِمَلَائِكَتِهِ: قَبَضْتُمْ وَلَدَ عَبْدِي؟ فَيَقُولُونَ: نَعَمْ. فَيَقُولُ: قَبَضْتُمْ ثَمَرَةَ فُؤَادِهِ؟ فَيَقُولُونَ: نَعَمْ. فَيَقُولُ: مَاذَا قَالَ عَبْدِي؟ فَيَقُولُونَ: حَمِدَكَ وَاسْتَرْجَعَ. فَيَقُولُ اللَّهُ: ابْنُوا لِعَبْدِي بَيْتًا فِي الجَنَّةِ، وَسَمُّوهُ بَيْتَ الحَمْدِ».",
+        source: "رواه الترمذي وحسّنه الألباني"
+      },
+      {
+        id: 4, ch: 1,
+        text: "عن أبي أمامة الباهلي رضي الله عنه قال: قال رسول الله ﷺ: «أَنَا زَعِيمٌ بِبَيْتٍ فِي رَبَضِ الجَنَّةِ لِمَنْ تَرَكَ المِرَاءَ وَإِنْ كَانَ مُحِقًّا، وَبِبَيْتٍ فِي وَسَطِ الجَنَّةِ لِمَنْ تَرَكَ الكَذِبَ وَإِنْ كَانَ مَازِحًا، وَبِبَيْتٍ فِي أَعْلَى الجَنَّةِ لِمَنْ حَسَّنَ خُلُقَهُ».",
+        source: "رواه أبو داود وحسّنه الألباني"
+      },
+
+      // 2. النية وإخلاص العمل
+      {
+        id: 5, ch: 2,
+        text: "عن عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 6, ch: 2,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».",
+        source: "رواه مسلم"
+      },
+
+      // 3. حفظ اللسان
+      {
+        id: 7, ch: 3,
+        text: "عن سهل بن سعد رضي الله عنه عن رسول الله ﷺ قال: «مَنْ يَضْمَنْ لِي مَا بَيْنَ لَحْيَيْهِ وَمَا بَيْنَ رِجْلَيْهِ أَضْمَنْ لَهُ الجَنَّةَ».",
+        source: "رواه البخاري"
+      },
+      {
+        id: 8, ch: 3,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَاليَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 4. صلة الرحم
+      {
+        id: 9, ch: 4,
+        text: "عن أنس بن مالك رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «مَنْ سَرَّهُ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، أَوْ يُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 10, ch: 4,
+        text: "عن عبد الله بن عمرو رضي الله عنهما عن النبي ﷺ قال: «لَيْسَ الوَاصِلُ بِالمُكَافِئِ، وَلَكِنَّ الوَاصِلَ الَّذِي إِذَا قُطِعَتْ رَحِمُهُ وَصَلَهَا».",
+        source: "رواه البخاري"
+      },
+
+      // 5. قضاء حوائج الناس
+      {
+        id: 11, ch: 5,
+        text: "عن عبد الله بن عمر رضي الله عنهما أن رسول الله ﷺ قال: «أَحَبُّ النَّاسِ إِلَى اللَّهِ تَعَالَى أَنْفَعُهُمْ لِلنَّاسِ، وَأَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى سُرُورٌ تُدْخِلُهُ عَلَى مُسْلِمٍ، أَوْ تَكْشِفُ عَنْهُ كُرْبَةً، أَوْ تَقْضِي عَنْهُ دَيْنًا، أَوْ تَطْرُدُ عَنْهُ جُوعًا».",
+        source: "رواه الطبراني وحسّنه الألباني"
+      },
+      {
+        id: 12, ch: 5,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ القِيَامَةِ، وَمَنْ يَسَّرَ عَلَى مُعْسِرٍ يَسَّرَ اللَّهُ عَلَيْهِ فِي الدُّنْيَا وَالآخِرَةِ، وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالآخِرَةِ، وَاللَّهُ فِي عَوْنِ العَبْدِ مَا كَانَ العَبْدُ فِي عَوْنِ أَخِيهِ».",
+        source: "رواه مسلم"
+      },
+
+      // 6. السنن اليومية والمهجورة (بما فيها دعاء ركوب السيارة/الدابة)
+      {
+        id: 13, ch: 6,
+        text: "عن علي بن ربيعة قال: شهدت علي بن أبي طالب رضي الله عنه أُتي بدابة ليركبها، فلما وضع رجله في الركاب قال: «بسم الله»، فلما استوى على ظهرها قال: «الحمد لله»، ثم قال: «سبحان الذي سخّر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون»، ثم قال: «الحمد لله» ثلاث مرات، ثم قال: «الله أكبر» ثلاث مرات، ثم قال: «سبحانك إني ظلمت نفسي فاغفر لي فإنه لا يغفر الذنوب إلا أنت»، ثم ضحك. فقيل: يا أمير المؤمنين من أي شيء ضحكت؟ قال: رأيت النبي ﷺ فعل كما فعلتُ ثم ضحك، فقلت: يا رسول الله من أي شيء ضحكت؟ قال: «إِنَّ رَبَّكَ لَيَعْجَبُ مِنْ عَبْدِهِ إِذَا قَالَ: اغْفِرْ لِي ذُنُوبِي، يَعْلَمُ أَنَّهُ لَا يَغْفِرُ الذُّنُوبَ غَيْرِي».",
+        source: "رواه أبو داود والترمذي وصححه الألباني"
+      },
+      {
+        id: 14, ch: 6,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي — أَوْ عَلَى النَّاسِ — لَأَمَرْتُهُمْ بِالسِّوَاكِ مَعَ كُلِّ صَلَاةٍ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 15, ch: 6,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إِذَا اسْتَيْقَظَ أَحَدُكُمْ مِنْ نَوْمِهِ فَلَا يَغْمِسْ يَدَهُ فِي الإِنَاءِ حَتَّى يَغْسِلَهَا ثَلَاثًا، فَإِنَّهُ لَا يَدْرِي أَيْنَ بَاتَتْ يَدُهُ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 7. آداب الدعاء وأوقاته
+      {
+        id: 16, ch: 7,
+        text: "عن أنس بن مالك رضي الله عنه قال: قال رسول الله ﷺ: «الدُّعَاءُ لَا يُرَدُّ بَيْنَ الأَذَانِ وَالإِقَامَةِ».",
+        source: "رواه أبو داود والترمذي وصححه الألباني"
+      },
+      {
+        id: 17, ch: 7,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الآخِرُ يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ؟ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ؟ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ؟».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 8. فضائل يوم الجمعة
+      {
+        id: 18, ch: 8,
+        text: "عن أوس بن أوس رضي الله عنه قال: قال رسول الله ﷺ: «إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الجُمُعَةِ، فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ، فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ».",
+        source: "رواه أبو داود وصححه الألباني"
+      },
+      {
+        id: 19, ch: 8,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ ذكر يوم الجمعة فقال: «فِيهِ سَاعَةٌ لَا يُوَافِقُهَا عَبْدٌ مُسْلِمٌ، وَهُوَ قَائِمٌ يُصَلِّي، يَسْأَلُ اللَّهَ تَعَالَى شَيْئًا، إِلَّا أَعْطَاهُ إِيَّاهُ»، وأشار بيده يقللها.",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 9. بر الوالدين
+      {
+        id: 20, ch: 9,
+        text: "عن أبي هريرة رضي الله عنه قال: جاء رجل إلى رسول الله ﷺ فقال: يا رسول الله، من أحق الناس بحسن صحابتي؟ قال: «أُمُّكَ». قال: ثم من؟ قال: «ثُمَّ أُمُّكَ». قال: ثم من؟ قال: «ثُمَّ أُمُّكَ». قال: ثم من؟ قال: «ثُمَّ أَبُوكَ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 10. حسن الخلق
+      {
+        id: 21, ch: 10,
+        text: "عن أبي الدرداء رضي الله عنه أن النبي ﷺ قال: «مَا شَيْءٌ أَثْقَلُ فِي مِيزَانِ المُؤْمِنِ يَوْمَ القِيَامَةِ مِنْ خُلُقٍ حَسَنٍ، وَإِنَّ اللَّهَ لَيُبْغِضُ الفَاحِشَ البَذِيءَ».",
+        source: "رواه الترمذي وصححه الألباني"
+      },
+
+      // 11. إماطة الأذى
+      {
+        id: 22, ch: 11,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ، فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 12. الصدقة والرفق
+      {
+        id: 23, ch: 12,
+        text: "عن عائشة رضي الله عنها زوج النبي ﷺ عن النبي ﷺ قال: «إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ، وَلَا يُنْزَعُ مِنْ شَيْءٍ إِلَّا شَانَهُ».",
+        source: "رواه مسلم"
+      },
+      {
+        id: 24, ch: 12,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ».",
+        source: "رواه مسلم"
+      },
+
+      // 13. فضائل القرآن
+      {
+        id: 25, ch: 13,
+        text: "عن عثمان بن عفان رضي الله عنه عن النبي ﷺ قال: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».",
+        source: "رواه البخاري"
+      },
+      {
+        id: 26, ch: 13,
+        text: "عن عائشة رضي الله عنها قالت: قال رسول الله ﷺ: «المَاهِرُ بِالقُرْآنِ مَعَ السَّفَرَةِ الكِرَامِ البَرَرَةِ، وَالَّذِي يَقْرَأُ القُرْآنَ وَيَتَتَعْتَعُ فِيهِ، وَهُوَ عَلَيْهِ شَاقٌّ، لَهُ أَجْرَانِ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+
+      // 14. عيادة المريض وإفشاء السلام
+      {
+        id: 27, ch: 14,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «لَا تَدْخُلُونَ الجَنَّةَ حَتَّى تُؤْمِنُوا، وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ؟ أَفْشُوا السَّلَامَ بَيْنَكُمْ».",
+        source: "رواه مسلم"
+      },
+      {
+        id: 28, ch: 14,
+        text: "عن علي بن أبي طالب رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «مَا مِنْ مُسْلِمٍ يَعُودُ مُسْلِمًا غُدْوَةً إِلَّا صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُمْسِيَ، وَإِنْ عَادَهُ عَشِيَّةً إِلَّا صَلَّى عَلَيْهِ سَبْعُونَ أَلْفَ مَلَكٍ حَتَّى يُصْبِحَ، وَكَانَ لَهُ خَرِيفٌ فِي الجَنَّةِ».",
+        source: "رواه الترمذي وصححه الألباني"
+      },
+
+      // 15. فضل الصلاة وأذكار بعد السلام
+      {
+        id: 29, ch: 15,
+        text: "عن أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ العَبْدُ يَوْمَ القِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ، فَإِنْ صَلُحَتْ فَقَدْ أَفْلَحَ وَأَنْجَحَ، وَإِنْ فَسَدَتْ فَقَدْ خَابَ وَخَسِرَ، فَإِنِ انْتَقَصَ مِنْ فَرِيضَتِهِ شَيْءٌ، قَالَ الرَّبُّ عَزَّ وَجَلَّ: انْظُرُوا هَلْ لِعَبْدِي مِنْ تَطَوُّعٍ فَيُكَمَّلَ بِهَا مَا انْتَقَصَ مِنَ الفَرِيضَةِ، ثُمَّ يَكُونُ سَائِرُ عَمَلِهِ عَلَى ذَلِكَ».",
+        source: "رواه الترمذي والنسائي وصححه الألباني"
+      },
+      {
+        id: 30, ch: 15,
+        text: "عن أبي هريرة رضي الله عنه عن رسول الله ﷺ قال: «مَنْ سَبَّحَ اللَّهَ فِي دُبُرِ كُلِّ صَلَاةٍ ثَلَاثًا وَثَلَاثِينَ، وَحَمِدَ اللَّهَ ثَلَاثًا وَثَلَاثِينَ، وَكَبَّرَ اللَّهَ ثَلَاثًا وَثَلَاثِينَ، فَتِلْكَ تِسْعَةٌ وَتِسْعُونَ، وَقَالَ تَمَامَ المِائَةِ: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، غُفِرَتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ البَحْرِ».",
+        source: "رواه مسلم"
+      },
+      {
+        id: 31, ch: 15,
+        text: "عن أبي أمامة رضي الله عنه قال: قال رسول الله ﷺ: «مَنْ قَرَأَ آيَةَ الكُرْسِيِّ دُبُرَ كُلِّ صَلَاةٍ مَكْتُوبَةٍ، لَمْ يَمْنَعْهُ مِنْ دُخُولِ الجَنَّةِ إِلَّا أَنْ يَمُوتَ».",
+        source: "رواه النسائي وصححه الألباني"
+      },
+
+      // 16. أدعية الهم والحزن والكرب (بالسياق الكامل)
+      {
+        id: 32, ch: 16,
+        text: "عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله ﷺ: «مَا أَصَابَ أَحَدًا قَطُّ هَمٌّ وَلَا حَزَنٌ، فَقَالَ: اللَّهُمَّ إِنِّي عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي، إِلَّا أَذْهَبَ اللَّهُ هَمَّهُ وَحُزْنَهُ، وَأَبْدَلَهُ مَكَانَهُ فَرَجًا». قال: فقيل: يا رسول الله، ألا نتعلمها؟ فقال: «بَلَى، يَنْبَغِي لِمَنْ سَمِعَهَا أَنْ يَتَعَلَّمَهَا».",
+        source: "رواه أحمد وصححه الألباني"
+      },
+      {
+        id: 33, ch: 16,
+        text: "عن عبد الله بن عباس رضي الله عنهما أن رسول الله ﷺ كان يقول عند الكرب: «لَا إِلَهَ إِلَّا اللَّهُ العَظِيمُ الحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ العَرْشِ العَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ العَرْشِ الكَرِيمِ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 34, ch: 16,
+        text: "عن أنس بن مالك رضي الله عنه قال: قال النبي ﷺ لفاطمة رضي الله عنها: «مَا يَمْنَعُكِ أَنْ تَسْمَعِي مَا أُوصِيكِ بِهِ؟ تَقُولِينَ إِذَا أَصْبَحْتِ وَإِذَا أَمْسَيْتِ: يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ».",
+        source: "رواه النسائي والحاكم وحسّنه الألباني"
+      },
+      {
+        id: 35, ch: 16,
+        text: "عن أنس بن مالك رضي الله عنه قال: كنت أسمع النبي ﷺ يكثر أن يقول: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الهَمِّ وَالحَزَنِ، وَالعَجْزِ وَالكَسَلِ، وَالبُخْلِ وَالجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ».",
+        source: "رواه البخاري"
+      },
+
+      // 17. أعظم صيغ الاستغفار وفضله (بالسياق الكامل)
+      {
+        id: 36, ch: 17,
+        text: "عن شداد بن أوس رضي الله عنه عن النبي ﷺ قال: «سَيِّدُ الاسْتِغْفَارِ أَنْ تَقُولَ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ». قال: «وَمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الجَنَّةِ، وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهُوَ مُوقِنٌ بِهَا، فَمَاتَ قَبْلَ أَنْ يُصْبِحَ، فَهُوَ مِنْ أَهْلِ الجَنَّةِ».",
+        source: "رواه البخاري"
+      },
+      {
+        id: 37, ch: 17,
+        text: "عن أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي اليَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً».",
+        source: "رواه البخاري"
+      },
+      {
+        id: 38, ch: 17,
+        text: "عن زيد بن حارثة رضي الله عنه أنه سمع النبي ﷺ يقول: «مَنْ قَالَ: أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الحَيَّ القَيُّومَ وَأَتُوبُ إِلَيْهِ، غُفِرَ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ».",
+        source: "رواه أبو داود والترمذي وصححه الألباني"
+      },
+      {
+        id: 39, ch: 17,
+        text: "عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «مَنْ جَلَسَ فِي مَجْلِسٍ فَكَثُرَ فِيهِ لَغَطُهُ، فَقَالَ قَبْلَ أَنْ يَقُومَ مِنْ مَجْلِسِهِ ذَلِكَ: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، إِلَّا غُفِرَ لَهُ مَا كَانَ فِي مَجْلِسِهِ ذَلِكَ».",
+        source: "رواه الترمذي وصححه الألباني"
+      },
+
+      // 18. فضل ذكر «سبحان الله وبحمده»
+      {
+        id: 40, ch: 18,
+        text: "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «مَنْ قَالَ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، فِي يَوْمٍ مِائَةَ مَرَّةٍ، حُطَّتْ خَطَايَاهُ، وَإِنْ كَانَتْ مِثْلَ زَبَدِ البَحْرِ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 41, ch: 18,
+        text: "عن أبي هريرة رضي الله عنه عن النبي ﷺ قال: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي المِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ».",
+        source: "متفق عليه (البخاري ومسلم)"
+      },
+      {
+        id: 42, ch: 18,
+        text: "عن جابر بن عبد الله رضي الله عنهما عن النبي ﷺ قال: «مَنْ قَالَ: سُبْحَانَ اللَّهِ العَظِيمِ وَبِحَمْدِهِ، غُرِسَتْ لَهُ نَخْلَةٌ فِي الجَنَّةِ».",
+        source: "رواه الترمذي وصححه الألباني"
+      },
+      {
+        id: 43, ch: 18,
+        text: "عن أبي ذر الغفاري رضي الله عنه أن رسول الله ﷺ سُئل: أي الكلام أفضل؟ قال: «مَا اصْطَفَى اللَّهُ لِمَلَائِكَتِهِ أَوْ لِعِبَادِهِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ».",
+        source: "رواه مسلم"
+      }
+    ];
+
+    let activeChapter = 0; // 0 = الكل
+    let showFavsOnly = false;
+    let favorites = JSON.parse(localStorage.getItem('hadith_favs') || '[]');
+
+    const chaptersBar = document.getElementById('chaptersBar');
+    const hadithList = document.getElementById('hadithList');
+    const searchInput = document.getElementById('searchInput');
+    const favToggleBtn = document.getElementById('favToggleBtn');
+    const favCountSpan = document.getElementById('favCount');
+    const hadithsCountSpan = document.getElementById('hadiths-count');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function updateFavCount() {
+      favCountSpan.textContent = favorites.length;
+    }
+
+    function renderChapters() {
+      chaptersBar.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'chapter-pill' + (activeChapter === 0 && !showFavsOnly ? ' active' : '');
+      allBtn.innerHTML = `الكل <span class="count">(${hadithsData.length})</span>`;
+      allBtn.onclick = () => { activeChapter = 0; showFavsOnly = false; favToggleBtn.classList.remove('active'); renderChapters(); renderHadiths(); };
+      chaptersBar.appendChild(allBtn);
+
+      chaptersData.forEach(ch => {
+        const count = hadithsData.filter(h => h.ch === ch.id).length;
+        const btn = document.createElement('button');
+        btn.className = 'chapter-pill' + (activeChapter === ch.id && !showFavsOnly ? ' active' : '');
+        btn.innerHTML = `${ch.id}. ${ch.title} <span class="count">(${count})</span>`;
+        btn.onclick = () => { activeChapter = ch.id; showFavsOnly = false; favToggleBtn.classList.remove('active'); renderChapters(); renderHadiths(); };
+        chaptersBar.appendChild(btn);
+      });
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        favorites.push(id);
+        showToast('تمت الإضافة إلى المفضلة ★');
+      }
+      localStorage.setItem('hadith_favs', JSON.stringify(favorites));
+      updateFavCount();
+      renderHadiths();
+    }
+
+    function copyText(text, source) {
+      const full = `${text}
+[${source}] — من موسوعة الأحاديث الصحيحة`;
+      navigator.clipboard.writeText(full).then(() => showToast('تم نسخ الحديث بنجاح'));
+    }
+
+    function renderHadiths() {
+      const q = searchInput.value.trim().toLowerCase();
+      let filtered = hadithsData.filter(h => {
+        if (showFavsOnly && !favorites.includes(h.id)) return false;
+        if (!showFavsOnly && activeChapter !== 0 && h.ch !== activeChapter) return false;
+        if (q) {
+          const chTitle = (chaptersData.find(c => c.id === h.ch) || {}).title || '';
+          return h.text.toLowerCase().includes(q) || h.source.toLowerCase().includes(q) || chTitle.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        hadithList.innerHTML = `<div class="empty-state">${showFavsOnly ? 'لا توجد أحاديث في المفضلة بعد.' : 'لا توجد نتائج مطابقة للبحث.'}</div>`;
+        return;
+      }
+
+      hadithList.innerHTML = filtered.map(h => {
+        const ch = chaptersData.find(c => c.id === h.ch);
+        const isFav = favorites.includes(h.id);
+        const waText = encodeURIComponent(`${h.text}
+
+[${h.source}]
+— من موسوعة الأحاديث الصحيحة`);
+        return `
+          <article class="hadith-card">
+            <div class="card-header">
+              <span class="chapter-tag">الباب ${ch.id}: ${ch.title}</span>
+              <span class="source-tag">${h.source}</span>
+            </div>
+            <div class="hadith-text">${h.text}</div>
+            <div class="card-actions">
+              <button class="action-btn ${isFav ? 'fav-active' : ''}" onclick="toggleFavorite(${h.id})">
+                ${isFav ? '★ في المفضلة' : '☆ إضافة للمفضلة'}
+              </button>
+              <button class="action-btn" onclick='copyText(${JSON.stringify(h.text)}, ${JSON.stringify(h.source)})'>
+                📋 نسخ
+              </button>
+              <a class="action-btn wa-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">
+                واتساب
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', renderHadiths);
+    favToggleBtn.addEventListener('click', () => {
+      showFavsOnly = !showFavsOnly;
+      favToggleBtn.classList.toggle('active', showFavsOnly);
+      renderChapters();
+      renderHadiths();
+    });
+
+    hadithsCountSpan.textContent = `${hadithsData.length} حديثاً موثقاً`;
+    updateFavCount();
+    renderChapters();
+    renderHadiths();
+  </script>
+</body>
+</html>
